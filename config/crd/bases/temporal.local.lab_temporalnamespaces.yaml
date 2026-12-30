@@ -71,7 +71,6 @@ spec:
                 description: |-
                   retention is how long Temporal keeps the history of closed workflows.
                   Temporal requires one on every namespace, of at least 24h.
-                  The API server checks it, because one value Go can't parse would stop the controller for every namespace.
                 type: string
                 x-kubernetes-validations:
                 - message: retention must be a duration of at least 24h, such as 72h
