@@ -19,7 +19,9 @@ type TemporalNamespaceSpec struct {
 	Backend string `json:"backend,omitempty"`
 
 	// retention is how long Temporal keeps the history of closed workflows.
-	// Temporal requires one on every namespace.
+	// Temporal requires one on every namespace, of at least 24h.
+	// The API server checks it, because one value Go can't parse would stop the controller for every namespace.
+	// +kubebuilder:validation:XValidation:rule="duration(self) >= duration('24h')",message="retention must be a duration of at least 24h, such as 72h"
 	// +required
 	Retention metav1.Duration `json:"retention"`
 

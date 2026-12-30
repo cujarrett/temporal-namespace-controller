@@ -10,6 +10,7 @@ import (
 	apierrors "k8s.io/apimachinery/pkg/api/errors"
 	"k8s.io/apimachinery/pkg/api/meta"
 	metav1 "k8s.io/apimachinery/pkg/apis/meta/v1"
+	"k8s.io/apimachinery/pkg/apis/meta/v1/unstructured"
 	"k8s.io/apimachinery/pkg/types"
 	ctrl "sigs.k8s.io/controller-runtime"
 	"sigs.k8s.io/controller-runtime/pkg/client"
@@ -188,6 +189,23 @@ var _ = Describe("TemporalNamespace controller", func() {
 		Expect(fake.namespaces["billing"].Retention).To(Equal(72 * time.Hour))
 		Expect(fake.updates).To(Equal(1), "a resync with no drift should not update")
 	})
+
+	// Sent as plain text, because the Go type can't hold a value that doesn't parse.
+	DescribeTable("refuses a retention the controller can't read, or Temporal won't take",
+		func(retention string) {
+			obj := &unstructured.Unstructured{Object: map[string]any{
+				"apiVersion": "temporal.local.lab/v1alpha1",
+				"kind":       "TemporalNamespace",
+				"metadata":   map[string]any{"name": "bad-retention", "namespace": testNamespace},
+				"spec":       map[string]any{"retention": retention},
+			}}
+			Expect(apierrors.IsInvalid(k8sClient.Create(ctx, obj))).To(BeTrue())
+		},
+		Entry("days", "7d"),
+		Entry("too large to parse", "999999999999999h"),
+		Entry("empty", ""),
+		Entry("under a day", "1h"),
+	)
 
 	It("refuses a namespace another object owns and leaves it on delete", func() {
 		theirs := temporal.Namespace{Name: "payments", Retention: 24 * time.Hour, Owner: "team-a/payments"}

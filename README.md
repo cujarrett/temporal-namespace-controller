@@ -20,7 +20,7 @@ kind: TemporalNamespace
 metadata:
   name: foo
 spec:
-  retention: 72h                 # required, history kept for closed workflows
+  retention: 72h                 # required, at least 24h, history kept for closed workflows
   description: Workflows for foo # optional, shown in the Temporal UI
 ```
 
