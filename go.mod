@@ -4,7 +4,7 @@ go 1.27.0
 
 require (
 	github.com/onsi/ginkgo/v2 v2.40.1
-	github.com/onsi/gomega v1.47.3
+	github.com/onsi/gomega v1.47.4
 	github.com/spiffe/go-spiffe/v2 v2.11.0
 	go.temporal.io/api v1.64.6
 	go.temporal.io/cloud-sdk v0.24.0
