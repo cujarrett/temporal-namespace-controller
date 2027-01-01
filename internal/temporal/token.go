@@ -96,7 +96,8 @@ func (t *EntraToken) Token(ctx context.Context) (string, error) {
 		return "", err
 	}
 	req.Header.Set("Content-Type", "application/x-www-form-urlencoded")
-	resp, err := http.DefaultClient.Do(req)
+	// One worker serves every namespace, so a silent answer must not hold it.
+	resp, err := (&http.Client{Timeout: 30 * time.Second}).Do(req)
 	if err != nil {
 		return "", fmt.Errorf("entra token request: %w", err)
 	}
