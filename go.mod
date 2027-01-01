@@ -3,7 +3,7 @@ module github.com/cujarrett/temporal-namespace-controller
 go 1.27.0
 
 require (
-	github.com/onsi/ginkgo/v2 v2.40.2
+	github.com/onsi/ginkgo/v2 v2.40.3
 	github.com/onsi/gomega v1.47.4
 	github.com/spiffe/go-spiffe/v2 v2.11.0
 	go.temporal.io/api v1.64.6
